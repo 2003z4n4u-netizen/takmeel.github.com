@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منصة التكميل</title>
+<meta name="claude:search" content="منصة التكميل هي نموذج داخلي لإصدار إشعارية تكميل القوة اليومية لمجموعة ميدانية. يملأ المستخدم اسم المجموعة والتاريخ الهجري وأرقام القوة الفعلية والخارج والغياب والإجازة والتعدية والدورة، ثم يضغط زرًا لإصدار نص إشعارية جاهز للنسخ والإرسال. تصميم بسيط بلوحة داكنة وتفاصيل ذهبية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f1ea;
+    --paper:#ffffff;
+    --ink:#1c2230;
+    --ink-soft:#5b6372;
+    --navy:#1e5e3a;
+    --navy-deep:#143f27;
+    --teal:#2f7d4f;
+    --gold:#2e8b4f;
+    --gold-soft:#dcf0e2;
+    --line:#d6e6da;
+    --field-bg:#f5fbf6;
+    --danger:#8a3b2d;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1712;
+      --paper:#152019;
+      --ink:#f1f5f2;
+      --ink-soft:#a9b8ae;
+      --navy:#2e7d4f;
+      --navy-deep:#0f1712;
+      --teal:#3f9663;
+      --gold:#4cae72;
+      --gold-soft:#1d3426;
+      --line:#24362a;
+      --field-bg:#1a271e90;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1712;
+    --paper:#152019;
+    --ink:#f1f5f2;
+    --ink-soft:#a9b8ae;
+    --navy:#2e7d4f;
+    --navy-deep:#0f1712;
+    --teal:#3f9663;
+    --gold:#4cae72;
+    --gold-soft:#1d3426;
+    --line:#24362a;
+    --field-bg:#1a271e90;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--teal) 10%, transparent), transparent 40%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Tajawal', 'Segoe UI', sans-serif;
+    padding-top:env(safe-area-inset-top, 0px);
+    padding-bottom:env(safe-area-inset-bottom, 0px);
+    min-height:100%;
+  }
+  html{scroll-padding-top:env(safe-area-inset-top, 0px);}
+
+  .wrap{
+    max-width:640px;
+    margin:0 auto;
+    padding:28px 18px 60px;
+  }
+
+  .masthead{
+    text-align:center;
+    margin-bottom:22px;
+  }
+  .masthead h1{
+    font-size:1.6rem;
+    font-weight:900;
+    margin:0 0 4px;
+    letter-spacing:.5px;
+  }
+  .masthead p{
+    margin:0;
+    color:var(--ink-soft);
+    font-size:.92rem;
+  }
+
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-top:4px solid var(--gold);
+    border-radius:14px;
+    padding:22px 18px;
+    margin-bottom:16px;
+  }
+
+  .section-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:700;
+    font-size:1.02rem;
+    color:var(--navy);
+    margin:0 0 16px;
+  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .section-title{ color:var(--gold); } }
+  :root[data-theme="dark"] .section-title{ color:var(--gold); }
+  .section-title .bar{
+    width:4px;height:18px;background:var(--gold);border-radius:2px;flex-shrink:0;
+  }
+
+  label{
+    display:block;
+    font-size:.85rem;
+    font-weight:700;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+
+  input[type="text"], input[type="number"]{
+    width:100%;
+    background:var(--field-bg);
+    border:1px solid var(--line);
+    border-radius:9px;
+    padding:11px 12px;
+    font-family:inherit;
+    font-size:1rem;
+    color:var(--ink);
+    transition:border-color .15s ease;
+  }
+  input:focus{
+    outline:none;
+    border-color:var(--teal);
+  }
+  input::-webkit-outer-spin-button, input::-webkit-inner-spin-button{opacity:1;}
+
+  select{
+    width:100%;
+    background:var(--field-bg);
+    border:1px solid var(--line);
+    border-radius:9px;
+    padding:11px 12px;
+    font-family:inherit;
+    font-size:1rem;
+    color:var(--ink);
+  }
+  select:focus{outline:none;border-color:var(--teal);}
+
+  textarea{
+    width:100%;
+    background:var(--field-bg);
+    border:1px solid var(--line);
+    border-radius:9px;
+    padding:11px 12px;
+    font-family:inherit;
+    font-size:.92rem;
+    color:var(--ink);
+    resize:vertical;
+    margin-top:8px;
+  }
+  textarea:focus{outline:none;border-color:var(--teal);}
+
+  .row{margin-bottom:16px;}
+  .grid3{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .grid2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  .hijri-preview{
+    margin-top:10px;
+    background:var(--gold-soft);
+    border-radius:9px;
+    padding:9px 12px;
+    font-size:.9rem;
+    font-weight:700;
+    color:var(--navy);
+    text-align:center;
+  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .hijri-preview{ color:var(--gold); } }
+  :root[data-theme="dark"] .hijri-preview{ color:var(--gold); }
+
+  .stat-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+
+  .btn{
+    width:100%;
+    border:none;
+    border-radius:11px;
+    padding:14px;
+    font-family:inherit;
+    font-size:1.02rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:transform .08s ease, opacity .15s ease;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn-primary{
+    background:linear-gradient(160deg, var(--navy), var(--navy-deep));
+    color:#f6eecb;
+    border:1px solid var(--gold);
+  }
+  .btn-ghost{
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--ink-soft);
+    margin-top:10px;
+  }
+
+  .output{
+    display:none;
+    white-space:pre-wrap;
+    line-height:1.9;
+    background:var(--field-bg);
+    border:1px dashed var(--gold);
+    border-radius:11px;
+    padding:16px;
+    font-size:.98rem;
+    margin-top:4px;
+  }
+  .output.show{display:block;}
+
+  .copy-note{
+    font-size:.8rem;
+    color:var(--teal);
+    text-align:center;
+    margin-top:8px;
+    height:16px;
+    opacity:0;
+    transition:opacity .2s ease;
+  }
+  .copy-note.show{opacity:1;}
+
+  footer{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:.78rem;
+    margin-top:18px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <h1>منصة التكميل</h1>
+    <p>إصدار إشعارية تكميل القوة اليومية للمجموعة</p>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span class="bar"></span>بيانات المجموعة والتاريخ</div>
+
+    <div class="row">
+      <label for="groupName">المجموعة</label>
+      <input type="text" id="groupName" placeholder="مثال: المجموعة الأولى" />
+    </div>
+
+    <div class="row">
+      <label>اليوم والتاريخ (هجري)</label>
+      <div class="row" style="margin-bottom:10px;">
+        <label style="font-weight:400;font-size:.75rem;">اسم اليوم</label>
+        <select id="weekdaySelect">
+          <option value="">اختر اليوم</option>
+          <option value="الأحد">الأحد</option>
+          <option value="الاثنين">الاثنين</option>
+          <option value="الثلاثاء">الثلاثاء</option>
+          <option value="الأربعاء">الأربعاء</option>
+          <option value="الخميس">الخميس</option>
+          <option value="الجمعة">الجمعة</option>
+          <option value="السبت">السبت</option>
+        </select>
+      </div>
+      <div class="grid3">
+        <div>
+          <label style="font-weight:400;font-size:.75rem;">اليوم</label>
+          <input type="number" id="hDay" min="1" max="30" />
+        </div>
+        <div>
+          <label style="font-weight:400;font-size:.75rem;">الشهر</label>
+          <input type="number" id="hMonth" min="1" max="12" />
+        </div>
+        <div>
+          <label style="font-weight:400;font-size:.75rem;">السنة</label>
+          <input type="number" id="hYear" min="1300" max="1500" />
+        </div>
+      </div>
+      <div class="hijri-preview" id="hijriPreview">—</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span class="bar"></span>أعداد القوة</div>
+
+    <div class="grid2">
+      <div class="row">
+        <label for="forceCount">القوة</label>
+        <input type="text" id="forceCount" placeholder="0" />
+      </div>
+      <div class="row">
+        <label for="actualCount">الفعلي</label>
+        <input type="text" id="actualCount" placeholder="0" />
+      </div>
+    </div>
+
+    <div class="row">
+      <label for="outCount">الخارج</label>
+      <input type="number" id="outCount" min="0" placeholder="0" />
+    </div>
+
+    <div class="row">
+      <label for="absentCount">الغياب</label>
+      <input type="number" id="absentCount" min="0" placeholder="0" />
+      <textarea id="absentNames" rows="2" placeholder="أسماء الغياب..."></textarea>
+    </div>
+
+    <div class="row">
+      <label for="leaveCount">إجازة</label>
+      <input type="number" id="leaveCount" min="0" placeholder="0" />
+      <textarea id="leaveNames" rows="2" placeholder="أسماء الإجازة..."></textarea>
+    </div>
+
+    <div class="row">
+      <label for="secondCount">تعدية</label>
+      <input type="number" id="secondCount" min="0" placeholder="0" />
+      <textarea id="secondNames" rows="2" placeholder="أسماء التعدية..."></textarea>
+    </div>
+
+    <div class="row">
+      <label for="courseCount">دورة</label>
+      <input type="number" id="courseCount" min="0" placeholder="0" />
+      <textarea id="courseNames" rows="2" placeholder="أسماء الدورة..."></textarea>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" id="generateBtn">إصدار الإشعارية</button>
+
+  <div class="card" id="outputCard" style="display:none;">
+    <div class="section-title"><span class="bar"></span>نص الإشعارية</div>
+    <div class="output" id="outputText"></div>
+    <button class="btn btn-ghost" id="copyBtn">نسخ النص</button>
+    <div class="copy-note" id="copyNote">✓ تم نسخ النص</div>
+  </div>
+
+  <footer>منصة التكميل — نموذج داخلي لتقارير القوة اليومية<br>إعداد / نواف خميسي</footer>
+</div>
+
+<script>
+(function(){
+  const hijriMonths = ["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+  const weekdays = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+
+  function hijriToJulianDay(y, m, d){
+    // Kuwaiti/tabular Islamic calendar algorithm (civil, 30-year cycle)
+    return Math.floor((11 * y + 3) / 30) + 354 * y + 30 * m - Math.floor((m - 1) / 2) + d + 1948440 - 385;
+  }
+
+  function weekdayFromJD(jd){
+    // JD 1948440 corresponds to a known weekday; use mod 7 against a reference
+    // Reference: JD 1948439 = Thursday (standard civil epoch alignment)
+    const idx = ((jd + 1) % 7 + 7) % 7; // 0 = Sunday
+    return weekdays[idx];
+  }
+
+  function updateHijriPreview(){
+    const d = parseInt(document.getElementById('hDay').value, 10);
+    const m = parseInt(document.getElementById('hMonth').value, 10);
+    const y = parseInt(document.getElementById('hYear').value, 10);
+    const wd = document.getElementById('weekdaySelect').value;
+    const preview = document.getElementById('hijriPreview');
+    if (!d || !m || !y || m < 1 || m > 12 || d < 1 || d > 30){
+      preview.textContent = wd ? wd : '—';
+      return;
+    }
+    preview.textContent = (wd ? wd + '  ·  ' : '') + String(d).padStart(2,'0') + '/' + String(m).padStart(2,'0') + '/' + y + 'هـ';
+  }
+
+  ['hDay','hMonth','hYear'].forEach(id=>{
+    document.getElementById(id).addEventListener('input', updateHijriPreview);
+  });
+  document.getElementById('weekdaySelect').addEventListener('change', updateHijriPreview);
+
+  function val(id){
+    const v = document.getElementById(id).value;
+    return v === '' ? '0' : v;
+  }
+
+  document.getElementById('generateBtn').addEventListener('click', function(){
+    const group = document.getElementById('groupName').value.trim() || '—';
+    const preview = document.getElementById('hijriPreview').textContent;
+
+    function names(id){
+      const v = document.getElementById(id).value.trim();
+      return v ? '\n  (' + v.replace(/\n/g, '، ') + ')' : '';
+    }
+
+    const text =
+`السلام عليكم ورحمة الله وبركاته ، نرفع لكم تكميل المجموعة
+
+تكميل فرقة اليوم النازلة في الميدان
+
+المجموعة: ${group}
+اليوم والتاريخ: ${preview}
+
+القوة: ${val('forceCount')}
+الفعلي: ${val('actualCount')}
+الخارج: ${val('outCount')}
+الغياب: ${val('absentCount')}${names('absentNames')}
+إجازة: ${val('leaveCount')}${names('leaveNames')}
+تعدية: ${val('secondCount')}${names('secondNames')}
+دورة: ${val('courseCount')}${names('courseNames')}`;
+
+    document.getElementById('outputText').textContent = text;
+    document.getElementById('outputCard').style.display = 'block';
+    document.getElementById('outputCard').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    const text = document.getElementById('outputText').textContent;
+    const note = document.getElementById('copyNote');
+    function showNote(){
+      note.classList.add('show');
+      setTimeout(()=> note.classList.remove('show'), 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(showNote).catch(showNote);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      showNote();
+    }
+  });
+})();
+</script>
+</body>
+</html>
